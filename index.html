@@ -2075,35 +2075,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const message = $('#reviewMessage').value.trim();
     const rating = Number($('#reviewRating').value);
     if (!name || !message || !Number.isInteger(rating) || rating < 1 || rating > 5) {
-      reviewStatus.textContent = 'Проверь имя, оценку и текст отзыва.'; return;
+      reviewStatus.textContent = 'Проверь имя, оценку и текст отзыва.';
+      return;
     }
+
     reviewSubmit.disabled = true;
     reviewSubmit.textContent = 'Сохранение...';
     reviewStatus.textContent = '';
-    const localRow = {
-      name, rating, message,
-      created_at: new Date().toISOString(),
-      local_id: `${Date.now()}-${Math.random().toString(36).slice(2)}`
-    };
-    const saved = saveLocalReview(localRow);
-    if (saved) {
-      reviewStatus.textContent = 'Отзыв сохранён в этом браузере на этом устройстве.';
+
+    try {
+      if (!supabaseClient) throw new Error('Supabase не загрузился.');
+      const { error } = await supabaseClient.from('reviews').insert([{
+        name, rating, message, status: 'approved'
+      }]);
+      if (error) throw error;
+
       reviewForm.reset();
       setReviewRating(5);
+      reviewStatus.textContent = 'Отзыв опубликован и теперь виден всем посетителям.';
       await loadReviews();
-    } else {
-      reviewStatus.textContent = 'Не удалось сохранить отзыв. Проверь свободное место в браузере.';
-    }
-    if (supabaseClient) {
-      try {
-        const { error } = await supabaseClient.from('reviews').insert([{ name, rating, message, status: 'pending' }]);
-        if (error) console.warn('Не удалось отправить отзыв в общую базу:', error);
-      } catch (error) {
-        console.warn('Общая база недоступна; локальная копия отзыва сохранена.', error);
+    } catch (error) {
+      console.error('Не удалось опубликовать отзыв в общей базе:', error);
+      const localRow = {
+        name, rating, message,
+        created_at: new Date().toISOString(),
+        local_id: `${Date.now()}-${Math.random().toString(36).slice(2)}`
+      };
+      if (saveLocalReview(localRow)) {
+        reviewStatus.textContent = 'Общая база временно недоступна. Отзыв сохранён только на этом устройстве.';
+        reviewForm.reset();
+        setReviewRating(5);
+        await loadReviews();
+      } else {
+        reviewStatus.textContent = 'Не удалось сохранить отзыв. Попробуй ещё раз.';
       }
+    } finally {
+      reviewSubmit.disabled = false;
+      reviewSubmit.textContent = 'Отправить отзыв';
     }
-    reviewSubmit.disabled = false;
-    reviewSubmit.textContent = 'Отправить отзыв';
   });
   loadReviews();
 
