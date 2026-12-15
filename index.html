@@ -2434,5 +2434,161 @@ body.dark-theme .menu-drawer-heading strong, body.dark-theme .menu-drawer-headin
   input, textarea, select, button, nav a { transition:none !important; }
 }
 </style>
+
+<style id="pc-guide-graphite-orange-theme">
+/* PC Guide palette: graphite + orange, with coordinated light and dark modes. */
+:root {
+  color-scheme: light;
+  --bg:#f4f5f7; --surface:#ffffff; --surface-2:#fff0e6;
+  --ink:#242830; --text:#242830; --muted:#707783; --line:#e1e4e8;
+  --accent:#f07832; --accent-2:#d85d1d; --deep:#20242b;
+  --navy:#20242b; --blue:#f07832; --cream:#ffffff; --sand:#fff0e6;
+  --shadow:0 12px 34px rgba(27,31,38,.07);
+}
+body { background:var(--bg) !important; color:var(--ink) !important; }
+header {
+  background:rgba(255,255,255,.94) !important; color:var(--ink) !important;
+  border-color:var(--line) !important; box-shadow:0 5px 24px rgba(27,31,38,.06) !important;
+}
+.brand,.brand span { color:var(--deep) !important; }
+.brand span { color:var(--accent) !important; }
+.tagline,.site-tools-note,.section-head p,.quick-heading p { color:var(--muted) !important; }
+nav a {
+  background:#f0f1f3 !important; color:#303640 !important; border-color:#e0e3e7 !important;
+}
+nav a:hover,nav a.active {
+  background:#242830 !important; color:#fff !important; border-color:#242830 !important;
+}
+.hero {
+  background:linear-gradient(125deg,#ffe8d8 0%,#f7f7f8 56%,#ffefe4 100%) !important;
+}
+.hero h1,.hero-eyebrow { color:#242830 !important; }
+.hero p { color:#626b77 !important; }
+.hero-eyebrow,.eyebrow-small { color:#d85d1d !important; }
+.eyebrow-dot { background:#f07832 !important; }
+.hero a,.btn {
+  background:#242830 !important; color:#fff !important; border-color:#242830 !important;
+}
+.hero a:hover,.btn:hover { background:#f07832 !important; border-color:#f07832 !important; }
+.hero a.hero-secondary {
+  background:rgba(255,255,255,.75) !important; color:#242830 !important; border-color:#e3c7b4 !important;
+}
+.intro,.section,.task,.quick-card,.project-card,.demo-card,.tech-card,.uxui-card,
+.tech-detail-card,.review-card,.review-item,.search-wrap {
+  background:#fff !important; color:#242830 !important; border-color:#e1e4e8 !important;
+}
+.intro h2,.section h2,.section h3,.quick-heading h2,.quick-card b,
+.task summary,.tech-card h3,.tech-detail-card h3 { color:#242830 !important; }
+.intro p,.section p,.task-body { color:#59616d !important; }
+.stat,.quick-icon,.quick-hint {
+  background:#fff0e6 !important; color:#c9571d !important; border-color:#f4d6c3 !important;
+}
+.quick-card i,.quick-icon,.uxui-number { color:#e66d2b !important; }
+.search-wrap { background:rgba(255,255,255,.96) !important; }
+.search-wrap input,input,textarea,select {
+  color:#242830 !important; border-color:#d9dee4 !important;
+}
+.search-wrap input:focus,input:focus,textarea:focus,select:focus {
+  border-color:#f07832 !important; box-shadow:0 0 0 3px rgba(240,120,50,.16) !important;
+}
+.task summary:hover { background:#fff5ef !important; }
+.task summary:after { color:#f07832 !important; }
+.task-body h4 { color:#c9571d !important; }
+.note { background:#fff1e8 !important; color:#67412c !important; border-left-color:#f07832 !important; }
+.flow-step,.uxui-example { background:#f3f4f6 !important; color:#414854 !important; border-color:#e1e4e8 !important; }
+th { background:#fff0e6 !important; color:#8e431e !important; }
+td,th { border-color:#e1e4e8 !important; }
+.practice-menu button,.practice-pagebar button {
+  background:#fff !important; color:#343b45 !important; border-color:#dfe3e8 !important;
+}
+.practice-menu button:hover,.practice-pagebar button:hover {
+  background:#fff2e9 !important; color:#c9571d !important; border-color:#f07832 !important;
+}
+.theme-toggle,#themeToggle {
+  background:#fff !important; color:#303640 !important; border-color:#dfe3e8 !important;
+}
+#themeToggle .theme-icon { background:#fff0e6 !important; color:#d85d1d !important; }
+.portfolio-back-home {
+  background:#fff0e6 !important; color:#a94b1c !important; border-color:#f0cdb7 !important;
+}
+.portfolio-back-home:hover { background:#ffe2d1 !important; border-color:#f07832 !important; }
+footer { background:#20242b !important; color:#d9dde3 !important; }
+footer strong { color:#fff !important; }
+.github-repo-link { color:inherit !important; }
+#scrollProgress { background:#f07832 !important; }
+.backtop { background:#242830 !important; color:#fff !important; }
+.backtop:hover { background:#f07832 !important; }
+#car3d .car-viewer {
+  background:radial-gradient(ellipse at center,#454b55,#17191d 78%) !important;
+}
+#car3d .car-controls button { background:#292e37 !important; color:#fff !important; border-color:#555d69 !important; }
+#car3d .car-controls button:hover { background:#f07832 !important; border-color:#f07832 !important; }
+body.dark-theme {
+  color-scheme:dark;
+  --bg:#17191d; --surface:#242830; --surface-2:#303640;
+  --ink:#f1f2f4; --text:#f1f2f4; --muted:#a4abb5; --line:#3b414b;
+  --accent:#ff8a3d; --accent-2:#ff9a59; --deep:#f1f2f4;
+  --navy:#242830; --blue:#ff8a3d; --cream:#242830; --sand:#303640;
+  --shadow:0 14px 38px rgba(0,0,0,.24);
+  background:#17191d !important; color:#f1f2f4 !important;
+}
+body.dark-theme header { background:rgba(29,32,38,.96) !important; color:#f1f2f4 !important; border-color:#3b414b !important; }
+body.dark-theme .brand,body.dark-theme .brand span { color:#f1f2f4 !important; }
+body.dark-theme .brand span,body.dark-theme .hero-eyebrow,body.dark-theme .eyebrow-small { color:#ff9a59 !important; }
+body.dark-theme .tagline,body.dark-theme .site-tools-note,body.dark-theme .section-head p,
+body.dark-theme .quick-heading p,body.dark-theme .muted,body.dark-theme small { color:#a4abb5 !important; }
+body.dark-theme nav a { background:#292e37 !important; color:#e9ebef !important; border-color:#454c57 !important; }
+body.dark-theme nav a:hover,body.dark-theme nav a.active { background:#ff8a3d !important; color:#17191d !important; border-color:#ff8a3d !important; }
+body.dark-theme .hero { background:linear-gradient(125deg,#33271f 0%,#20242b 58%,#30241e 100%) !important; }
+body.dark-theme .hero h1 { color:#fff3e9 !important; }
+body.dark-theme .hero p { color:#c6cbd2 !important; }
+body.dark-theme .hero a,body.dark-theme .btn { background:#ff8a3d !important; color:#17191d !important; border-color:#ff8a3d !important; }
+body.dark-theme .hero a:hover,body.dark-theme .btn:hover { background:#ffa36b !important; border-color:#ffa36b !important; }
+body.dark-theme .hero a.hero-secondary { background:transparent !important; color:#ffe5d4 !important; border-color:#81573e !important; }
+body.dark-theme .intro,body.dark-theme .section,body.dark-theme .task,body.dark-theme .quick-card,
+body.dark-theme .project-card,body.dark-theme .demo-card,body.dark-theme .tech-card,
+body.dark-theme .uxui-card,body.dark-theme .tech-detail-card,body.dark-theme .review-card,
+body.dark-theme .review-item,body.dark-theme .search-wrap {
+  background:#242830 !important; color:#f1f2f4 !important; border-color:#3b414b !important;
+}
+body.dark-theme .intro h2,body.dark-theme .section h2,body.dark-theme .section h3,
+body.dark-theme .quick-heading h2,body.dark-theme .quick-card b,body.dark-theme .task summary,
+body.dark-theme .tech-card h3,body.dark-theme .tech-detail-card h3,body.dark-theme label { color:#f1f2f4 !important; }
+body.dark-theme .intro p,body.dark-theme .section p,body.dark-theme .task-body { color:#c1c6ce !important; }
+body.dark-theme .stat,body.dark-theme .quick-icon,body.dark-theme .quick-hint {
+  background:#3a2b23 !important; color:#ffad7a !important; border-color:#67452f !important;
+}
+body.dark-theme .search-wrap input,body.dark-theme input,body.dark-theme textarea,body.dark-theme select {
+  background:#1d2127 !important; color:#f1f2f4 !important; border-color:#454c57 !important;
+}
+body.dark-theme input::placeholder,body.dark-theme textarea::placeholder { color:#8f98a4 !important; }
+body.dark-theme .task summary:hover { background:#303640 !important; }
+body.dark-theme .task summary:after,body.dark-theme .quick-card i,body.dark-theme .uxui-number { color:#ff9a59 !important; }
+body.dark-theme .task-body h4 { color:#ffad7a !important; }
+body.dark-theme .note { background:#3a2b23 !important; color:#f4d7c5 !important; border-left-color:#ff8a3d !important; }
+body.dark-theme .flow-step,body.dark-theme .uxui-example { background:#303640 !important; color:#e2e5e9 !important; border-color:#454c57 !important; }
+body.dark-theme th { background:#3a2b23 !important; color:#ffd2b6 !important; }
+body.dark-theme td,body.dark-theme th { border-color:#454c57 !important; }
+body.dark-theme .practice-menu button,body.dark-theme .practice-pagebar button {
+  background:#292e37 !important; color:#f1f2f4 !important; border-color:#454c57 !important;
+}
+body.dark-theme .practice-menu button:hover,body.dark-theme .practice-pagebar button:hover {
+  background:#3a2b23 !important; color:#ffad7a !important; border-color:#ff8a3d !important;
+}
+body.dark-theme .theme-toggle,body.dark-theme #themeToggle { background:#292e37 !important; color:#f1f2f4 !important; border-color:#454c57 !important; }
+body.dark-theme #themeToggle .theme-icon { background:#3a2b23 !important; color:#ffad7a !important; }
+body.dark-theme .portfolio-back-home { background:#3a2b23 !important; color:#ffbd96 !important; border-color:#67452f !important; }
+body.dark-theme .portfolio-back-home:hover { background:#4a3428 !important; border-color:#ff8a3d !important; }
+body.dark-theme footer { background:#111317 !important; color:#b9c0ca !important; }
+body.dark-theme .github-repo-link { color:#ffb181 !important; }
+body.dark-theme .backtop { background:#ff8a3d !important; color:#17191d !important; }
+body.dark-theme #car3d .car-viewer { background:radial-gradient(ellipse at center,#454b55,#111317 78%) !important; }
+body.dark-theme #car3d .car-controls button { background:#303640 !important; color:#fff !important; border-color:#555d69 !important; }
+body.dark-theme #car3d .car-controls button:hover { background:#ff8a3d !important; color:#17191d !important; border-color:#ff8a3d !important; }
+@media(prefers-reduced-motion:reduce) {
+  body,header,main,footer,.hero,.intro,.section,.task,.quick-card,button,nav a { transition:none !important; }
+}
+</style>
+
 </body>
 </html>
