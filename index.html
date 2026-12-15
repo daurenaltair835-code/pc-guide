@@ -2348,43 +2348,7 @@ document.addEventListener('DOMContentLoaded', () => {
   .section { scroll-margin-top: 100px; }
 }
 
-/* Desktop sidebar layout: keep the page fully inside the space beside the menu. */
-@media (min-width: 900px) {
-  body { overflow-x:hidden; }
-  header#top, .hero, body > main, body > footer {
-    box-sizing:border-box !important;
-    margin-left:274px !important;
-    width:calc(100% - 274px) !important;
-    max-width:none !important;
-  }
-  header#top {
-    position:relative !important; top:auto !important;
-    padding-left:30px !important; padding-right:30px !important;
-  }
-  .hero { padding-left:34px !important; padding-right:34px !important; }
-  .hero-inner, body > main { max-width:1240px !important; }
-  body > main { padding-left:30px !important; padding-right:30px !important; }
-  body > footer { box-sizing:border-box !important; }
-  .menu-trigger, .menu-backdrop { display:none !important; }
-  header#top nav#mainMenu {
-    box-sizing:border-box !important;
-    position:fixed !important; left:18px !important; right:auto !important;
-    top:18px !important; bottom:18px !important;
-    width:238px !important; min-width:238px !important; height:auto !important;
-    padding:26px 17px 22px !important; margin:0 !important;
-    border:1px solid rgba(192,165,128,.34) !important; border-radius:20px !important;
-    transform:none !important; visibility:visible !important; pointer-events:auto !important;
-    overflow-y:auto !important; z-index:1500 !important;
-    box-shadow:0 14px 42px rgba(53,39,26,.13) !important;
-    background:linear-gradient(155deg,#fbf8f2 0%,#eee5d8 100%) !important;
-  }
-  .menu-drawer-heading { padding:4px 2px 18px !important; margin-bottom:7px !important; }
-  .menu-drawer-heading strong { font-size:26px !important; }
-  .menu-drawer-heading small { font-size:11px !important; }
-  header#top nav#mainMenu a { padding:12px 11px !important; font-size:13px !important; }
-  header#top nav#mainMenu a:hover { transform:translateX(3px) !important; }
-  body.menu-is-open { overflow:auto !important; }
-}</style>
+</style>
 <script id="pc-guide-menu-behavior">
 (() => {
   const trigger = document.getElementById('menuTrigger');
