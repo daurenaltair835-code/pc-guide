@@ -2380,5 +2380,59 @@ body.dark-theme nav#mainMenu a, body.dark-theme nav a { background:#302b25 !impo
 body.dark-theme nav#mainMenu a:hover, body.dark-theme nav a:hover { background:#6b5038 !important; color:#fff !important; }
 body.dark-theme footer { background:#171411 !important; color:#cfc2b4 !important; border-color:#494036 !important; }
 body.dark-theme .car-viewer, body.dark-theme #car3d .my-car-gallery { background:#302b25 !important; border-color:#55483a !important; color:#eee5da !important; }
-</style></body>
+</style>
+<style id="pc-guide-theme-polish">
+/* Theme control and consistent color transitions */
+:root { color-scheme:light; }
+body.dark-theme { color-scheme:dark; }
+body, header, main, footer, .hero, .intro, .section, .task, .quick-card,
+.project-card, .demo-card, .tech-card, .uxui-card, .search-wrap,
+input, textarea, select, button, nav a {
+  transition:background-color .24s ease,color .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+#themeToggle {
+  min-height:42px !important; padding:9px 16px !important; gap:10px !important;
+  border-radius:999px !important; font-weight:700 !important; letter-spacing:.01em !important;
+  box-shadow:0 4px 13px rgba(60,43,27,.08) !important;
+}
+#themeToggle .theme-icon {
+  display:grid; place-items:center; width:23px; height:23px; border-radius:50%;
+  background:#efe5d8; color:#765438; font-size:16px; line-height:1;
+}
+#themeToggle:focus-visible { outline:3px solid #b58b61 !important; outline-offset:3px !important; }
+body.dark-theme #themeToggle { background:#393128 !important; color:#f4e9dc !important; border-color:#6b5845 !important; }
+body.dark-theme #themeToggle .theme-icon { background:#514334; color:#f6d9a9; }
+body.dark-theme .hero:before, body.dark-theme .hero:after { opacity:.25; }
+body.dark-theme .hero a, body.dark-theme .btn, body.dark-theme button:not(#themeToggle):not(.menu-trigger):not(.review-star) {
+  background:#765638; color:#fff8ef; border-color:#8d6b49;
+}
+body.dark-theme .hero .hero-secondary { background:transparent !important; color:#f0dfcc !important; border-color:#92795f !important; }
+body.dark-theme .section-head, body.dark-theme .quick-heading { color:#eee5da !important; }
+body.dark-theme .section-head p, body.dark-theme .quick-heading p,
+body.dark-theme .muted, body.dark-theme small, body.dark-theme figcaption,
+body.dark-theme .site-footer, body.dark-theme .car-hint { color:#bcae9e !important; }
+body.dark-theme .project-link, body.dark-theme .github-repo-link {
+  color:#e8c7a3 !important; border-color:#6a5744 !important;
+}
+body.dark-theme table { border-color:#55483a !important; }
+body.dark-theme th { background:#40352b !important; color:#f0dfcc !important; }
+body.dark-theme td { background:#2b2722 !important; color:#e8ded2 !important; border-color:#494036 !important; }
+body.dark-theme details, body.dark-theme details.task { background:#2b2722 !important; color:#eee5da !important; border-color:#494036 !important; }
+body.dark-theme details[open] { border-color:#765638 !important; }
+body.dark-theme .review-star { color:#77695a; }
+body.dark-theme .review-star.is-active { color:#e4b65f; }
+body.dark-theme .review-rating-hint, body.dark-theme #reviewsLoadStatus { color:#bcae9e !important; }
+body.dark-theme .menu-backdrop { background:rgba(0,0,0,.68) !important; }
+body.dark-theme .menu-drawer-heading strong, body.dark-theme .menu-drawer-heading small { color:#eee5da !important; }
+@media (max-width:700px) {
+  .site-tools { align-items:flex-start !important; }
+  #themeToggle { margin-top:2px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body, header, main, footer, .hero, .intro, .section, .task, .quick-card,
+  .project-card, .demo-card, .tech-card, .uxui-card, .search-wrap,
+  input, textarea, select, button, nav a { transition:none !important; }
+}
+</style>
+</body>
 </html>
