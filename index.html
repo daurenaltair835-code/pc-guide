@@ -2399,6 +2399,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (search) search.classList.toggle('portfolio-page-hidden', true);
     if (empty) empty.classList.add('portfolio-page-hidden');
     closeMenu();
+    if (target) {
+      let backButton = target.querySelector(':scope > .portfolio-back-home');
+      if (!backButton) {
+        backButton = document.createElement('button');
+        backButton.type = 'button';
+        backButton.className = 'portfolio-back-home';
+        backButton.textContent = '← Назад на главную';
+        backButton.addEventListener('click', () => showPage('home'));
+        target.insertBefore(backButton, target.firstChild);
+      }
+    }
     if (updateHistory) history.pushState({page:isHome?'home':id}, '', isHome ? location.pathname + location.search : '#' + id);
     window.scrollTo({top:0,behavior:'smooth'});
     document.title = isHome ? 'PC Guide — учебное портфолио Даурена Альтаира' : (target.querySelector('h2')?.textContent.trim() || 'Раздел портфолио') + ' — PC Guide';
@@ -2458,5 +2469,11 @@ pre, code, table { max-width:100%; }
 .pc-guide-download-link, .pc-guide-download-link:visited, .pc-guide-download-link:hover, .pc-guide-download-link:active, .pc-guide-download-link:focus { background:#72563f !important; color:#fff !important; border-color:#72563f !important; text-decoration:none !important; }
 .pc-guide-download-link { width:100%; box-sizing:border-box; }
 </style>
-<style id="pc-guide-github-link">.github-repo-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:inherit;text-decoration:none;font-weight:650;border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .2s,transform .2s}.github-repo-link:hover{opacity:.72;transform:translateY(-1px)}</style></body>
+<style id="pc-guide-github-link">.github-repo-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:inherit;text-decoration:none;font-weight:650;border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .2s,transform .2s}.github-repo-link:hover{opacity:.72;transform:translateY(-1px)}</style><style id="portfolio-back-home-button">
+.portfolio-back-home{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:11px 17px;border:1px solid #d9c8b5;border-radius:999px;background:#f2e8dc;color:#4a382b;font:600 14px/1.2 inherit;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.portfolio-back-home:hover{background:#e8d8c6;border-color:#b89573;transform:translateX(-3px)}
+.portfolio-back-home:focus-visible{outline:3px solid #b89573;outline-offset:3px}
+@media(max-width:700px){.portfolio-back-home{margin-bottom:16px;padding:11px 15px;font-size:14px}}
+</style>
+</body>
 </html>
