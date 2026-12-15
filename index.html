@@ -950,6 +950,13 @@ body { letter-spacing:-.012em; }
 h1,h2,h3,h4 { letter-spacing:-.035em; }
 button, a, input, textarea, select { font-feature-settings:'kern' 1; }
 </style>
+<style id="reviews-filter-ui">
+.review-stat{flex:1 1 170px;min-width:0;padding:16px 18px;border:1px solid var(--line,#e7e0d8);border-radius:15px;background:var(--card,rgba(255,255,255,.55));display:flex;flex-direction:column;gap:6px}
+.review-stat span{font-size:13px;color:var(--muted,#817568)}
+.review-stat strong{font-family:'Space Grotesk','Manrope',sans-serif;font-size:25px;color:var(--accent,#a77c52)}
+#reviewsSearch,#reviewsSort{min-height:48px;border:1px solid var(--line,#e7e0d8);border-radius:12px;padding:10px 14px;background:var(--card,#fffdf9);color:var(--text,#352e27);font:inherit}
+@media(max-width:560px){.reviews-controls{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body class="portfolio-home">
 <div aria-hidden="true" id="scrollProgress"></div>
@@ -1777,6 +1784,12 @@ button, a, input, textarea, select { font-feature-settings:'kern' 1; }
 </form>
 <div style="width:100%">
 <h3 style="margin:0 0 14px">Опубликованные отзывы</h3>
+<div class="reviews-summary" id="reviewsSummary" style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px">
+<div class="review-stat"><span>Средняя оценка</span><strong id="reviewsAverage">— / 5</strong></div>
+<div class="review-stat"><span>Всего отзывов</span><strong id="reviewsTotal">0</strong></div></div>
+<div class="reviews-controls" style="display:grid;grid-template-columns:minmax(220px,1fr) minmax(190px,.55fr);gap:12px;margin:0 0 16px">
+<input id="reviewsSearch" type="search" placeholder="Поиск по тексту или имени..." aria-label="Поиск по отзывам" style="min-width:0;width:100%;box-sizing:border-box"/>
+<select id="reviewsSort" aria-label="Сортировка отзывов" style="min-width:0;width:100%;box-sizing:border-box"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="high">Сначала высокая оценка</option><option value="low">Сначала низкая оценка</option></select></div>
 <div class="reviews-table-wrap" style="width:100%;overflow-x:auto;border:1px solid var(--line,#e7e0d8);border-radius:16px;background:var(--card,rgba(255,255,255,.55))">
 <table id="reviewsTable" style="width:100%;min-width:620px;border-collapse:collapse;text-align:left">
 <thead>
@@ -2014,12 +2027,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  let allReviews = [];
+  const reviewsSearch = $('#reviewsSearch');
+  const reviewsSort = $('#reviewsSort');
+  const reviewsAverage = $('#reviewsAverage');
+  const reviewsTotal = $('#reviewsTotal');
+
   function renderReviews(rows) {
-    if (!rows?.length) {
-      reviewsList.innerHTML = '<tr><td class="form-note" colspan="5" style="padding:16px">Пока нет отзывов. Будь первым!</td></tr>';
+    allReviews = Array.isArray(rows) ? [...rows] : [];
+    const total = allReviews.length;
+    const average = total ? allReviews.reduce((sum, row) => sum + (Number(row.rating) || 0), 0) / total : 0;
+    if (reviewsTotal) reviewsTotal.textContent = String(total);
+    if (reviewsAverage) reviewsAverage.textContent = total ? average.toFixed(1) + ' / 5' : '— / 5';
+    const query = (reviewsSearch?.value || '').toLocaleLowerCase().replace(/ё/g, 'е').trim();
+    const mode = reviewsSort?.value || 'newest';
+    const filtered = allReviews.filter(row => {
+      const haystack = (String(row.name || '') + ' ' + String(row.message || '')).toLocaleLowerCase().replace(/ё/g, 'е');
+      return !query || haystack.includes(query);
+    });
+    filtered.sort((a, b) => {
+      if (mode === 'high') return (Number(b.rating) || 0) - (Number(a.rating) || 0) || (new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      if (mode === 'low') return (Number(a.rating) || 0) - (Number(b.rating) || 0) || (new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      const difference = new Date(a.created_at || 0) - new Date(b.created_at || 0);
+      return mode === 'oldest' ? difference : -difference;
+    });
+    if (!filtered.length) {
+      const message = total ? 'По запросу ничего не найдено.' : 'Пока нет отзывов. Будь первым!';
+      reviewsList.innerHTML = '<tr><td class="form-note" colspan="5" style="padding:16px">' + message + '</td></tr>';
       return;
     }
-    reviewsList.innerHTML = rows.map((row, index) => {
+    reviewsList.innerHTML = filtered.map((row, index) => {
       const rating = Math.min(5, Math.max(0, Number(row.rating) || 0));
       const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
       const date = row.created_at ? new Date(row.created_at).toLocaleDateString('ru-RU') : '—';
@@ -2060,6 +2097,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (reviewsLoadStatus) reviewsLoadStatus.textContent = 'Показываются отзывы, сохранённые в этом браузере.';
     }
   }
+
+  reviewsSearch?.addEventListener('input', () => renderReviews(allReviews));
+  reviewsSort?.addEventListener('change', () => renderReviews(allReviews));
 
   const reviewStarPicker = $('#reviewStarPicker');
   const reviewRatingInput = $('#reviewRating');
