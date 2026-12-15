@@ -935,6 +935,21 @@ main .section-visual img{display:block;width:100%;max-height:245px;object-fit:co
 <style id="dauren-name-highlight">
 header#top .brand-block .brand { color:#a66b35 !important; }
 </style>
+
+<style id="dauren-site-typography">
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+html, body, button, input, textarea, select {
+  font-family:'Manrope',sans-serif !important;
+}
+h1,h2,h3,h4,h5,h6,
+.brand, .hero-eyebrow, .section-number,
+.menu-kicker, .stat, .site-tools-note {
+  font-family:'Space Grotesk','Manrope',sans-serif !important;
+}
+body { letter-spacing:-.012em; }
+h1,h2,h3,h4 { letter-spacing:-.035em; }
+button, a, input, textarea, select { font-feature-settings:'kern' 1; }
+</style>
 </head>
 <body class="portfolio-home">
 <div aria-hidden="true" id="scrollProgress"></div>
