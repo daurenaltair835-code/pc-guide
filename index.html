@@ -2348,22 +2348,26 @@ document.addEventListener('DOMContentLoaded', () => {
   .section { scroll-margin-top: 100px; }
 }
 
-/* Desktop: persistent left navigation sidebar. Mobile keeps the slide-out menu. */
+/* Desktop sidebar layout: keep the page fully inside the space beside the menu. */
 @media (min-width: 900px) {
   body { overflow-x:hidden; }
   header#top, .hero, body > main, body > footer {
-    margin-left: 274px !important;
-    width: calc(100% - 274px) !important;
-    max-width: none !important;
+    box-sizing:border-box !important;
+    margin-left:274px !important;
+    width:calc(100% - 274px) !important;
+    max-width:none !important;
   }
-  header#top { position:relative !important; top:auto !important; padding-left:30px !important; padding-right:30px !important; }
+  header#top {
+    position:relative !important; top:auto !important;
+    padding-left:30px !important; padding-right:30px !important;
+  }
   .hero { padding-left:34px !important; padding-right:34px !important; }
-  .hero-inner, body > main { max-width: 1240px !important; }
+  .hero-inner, body > main { max-width:1240px !important; }
   body > main { padding-left:30px !important; padding-right:30px !important; }
-  body > footer { box-sizing:border-box; }
-  .menu-trigger { display:none !important; }
-  .menu-backdrop { display:none !important; }
+  body > footer { box-sizing:border-box !important; }
+  .menu-trigger, .menu-backdrop { display:none !important; }
   header#top nav#mainMenu {
+    box-sizing:border-box !important;
     position:fixed !important; left:18px !important; right:auto !important;
     top:18px !important; bottom:18px !important;
     width:238px !important; min-width:238px !important; height:auto !important;
@@ -2380,8 +2384,7 @@ document.addEventListener('DOMContentLoaded', () => {
   header#top nav#mainMenu a { padding:12px 11px !important; font-size:13px !important; }
   header#top nav#mainMenu a:hover { transform:translateX(3px) !important; }
   body.menu-is-open { overflow:auto !important; }
-}
-</style>
+}</style>
 <script id="pc-guide-menu-behavior">
 (() => {
   const trigger = document.getElementById('menuTrigger');
