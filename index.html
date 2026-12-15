@@ -2080,7 +2080,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const { data, error } = await supabaseClient.from('reviews')
         .select('id, name, rating, message, created_at')
-        .eq('status', 'approved').order('created_at', { ascending: false }).limit(30);
+        .eq('status', 'approved').order('created_at', { ascending: false }).limit(1000);
       if (error) throw error;
       const merged = [...localRows, ...(data || [])];
       const seen = new Set();
