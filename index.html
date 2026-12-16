@@ -2669,5 +2669,87 @@ body.dark-theme #car3d .blender-photo img {
 }
 </style>
 
+
+<style id="pc-guide-assignment-icon-and-car-card">
+/* Question-mark icon for the main assignments heading */
+#assignments > .section-head:before {
+  background:#fff0e6 !important;
+  background-image:none !important;
+  border:1px solid #f1d6c2 !important;
+}
+#assignments > .section-head:after {
+  content:"?";
+  position:absolute;
+  left:0;
+  top:0;
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  color:#e97836;
+  font-size:35px;
+  line-height:1;
+  font-weight:800;
+  pointer-events:none;
+}
+body.dark-theme #assignments > .section-head:before {
+  background:#3a2b23 !important;
+  border-color:#67442f !important;
+}
+body.dark-theme #assignments > .section-head:after { color:#ff9a59; }
+
+/* Match the car card frame and image area to the banana card */
+#car3d .car-work-card {
+  padding:0 !important;
+  overflow:hidden !important;
+  border-radius:28px !important;
+  background:var(--cream,#fffdf9) !important;
+  border:1px solid var(--line,#e8ded1) !important;
+  box-shadow:0 12px 32px rgba(70,52,32,.06) !important;
+}
+#car3d .car-work-card .car-viewer {
+  box-sizing:border-box;
+  width:100%;
+  height:520px;
+  max-height:70vh;
+  padding:18px;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#fbf4ec !important;
+  overflow:hidden;
+}
+#car3d .car-work-card .car-viewer model-viewer {
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:18px;
+  background:#fbf4ec !important;
+  --poster-color:#fbf4ec;
+}
+#car3d .car-work-card .model-description {
+  padding:20px 24px 24px !important;
+  background:var(--cream,#fffdf9) !important;
+  border:0 !important;
+}
+#car3d .car-work-card .model-description h3 { color:var(--text,#302b26) !important; }
+#car3d .car-work-card .model-description p { color:var(--muted,#77716a) !important; }
+@media(max-width:600px) {
+  #car3d .car-work-card .car-viewer { height:360px; padding:14px; }
+  #car3d .car-work-card .model-description { padding:18px 20px 22px !important; }
+}
+body.dark-theme #car3d .car-work-card {
+  background:#242830 !important;
+  border-color:#3b414b !important;
+}
+body.dark-theme #car3d .car-work-card .car-viewer,
+body.dark-theme #car3d .car-work-card .car-viewer model-viewer {
+  background:#171b21 !important;
+  --poster-color:#171b21;
+}
+body.dark-theme #car3d .car-work-card .model-description {
+  background:#242830 !important;
+}
+</style>
+
 </body>
 </html>
