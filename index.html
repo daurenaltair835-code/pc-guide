@@ -972,7 +972,7 @@ button, a, input, textarea, select { font-feature-settings:'kern' 1; }
 </nav>
 <div class="site-tools" id="siteTools">
 <span class="site-tools-note">Портфолио учебной практики · WD-135</span>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Тёмная тема</span></button>
+
 </div>
 </header>
 <section class="hero" id="home"><div class="hero-inner">
@@ -984,12 +984,12 @@ button, a, input, textarea, select { font-feature-settings:'kern' 1; }
 </div></section>
 <main>
 <div class="intro"><h2>О проекте</h2><p>Меня зовут Даурен Альтаир. Это портфолио учебной практики группы WD-135. Здесь собраны конспекты, практические задания, прототипы интерфейсов и результаты работы в Blender.</p><div class="stats"><span class="stat">Учебное портфолио</span><span class="stat">3 UX/UI-проекта</span><span class="stat">3D-модель Blender</span><span class="stat">Адаптивный интерфейс</span></div></div>
-<div class="search-wrap"><div class="search-heading"><label for="search">Поиск по портфолио</label><span aria-live="polite" id="searchCount">Все материалы</span></div>
+
+<section class="section assignments-page" id="assignments">
+<div class="section-head"><div><h2>Все задания</h2><p>Все задания и ответы собраны вместе по тематическим подразделам.</p></div></div><div class="search-wrap"><div class="search-heading"><label for="search">Поиск по портфолио</label><span aria-live="polite" id="searchCount">Все материалы</span></div>
 <div class="search-input-row"><span aria-hidden="true" class="search-symbol">⌕</span>
 <input aria-label="Поиск по материалам" id="search" placeholder="Например: монитор, память, Windows, BIOS..." type="search"/>
-<button aria-label="Очистить поиск" id="clearSearch" title="Очистить поиск" type="button">×</button></div></div>
-<section class="section assignments-page" id="assignments">
-<div class="section-head"><div><h2>Все задания</h2><p>Все задания и ответы собраны вместе по тематическим подразделам.</p></div></div>
+<button aria-label="Очистить поиск" id="clearSearch" title="Очистить поиск" type="button">×</button></div></div><div class="assignment-toolbar" aria-label="Управление списком заданий"><div class="assignment-result-count" id="assignmentResultCount" aria-live="polite">Найдено работ: 0</div><div class="assignment-toolbar-buttons"><button type="button" id="collapseAllAssignments">Свернуть все</button><button type="button" id="expandAllAssignments">Развернуть все</button></div></div>
 <section class="section" id="safety"><div class="section-head"><div><span class="section-number">01</span><h2>Техника безопасности</h2><p>Правила организации рабочего места и безопасной эксплуатации периферии</p><div class="section-work-count">11 РАБОТ</div></div></div><details class="section-fold"><summary class="section-fold-summary"><span class="section-fold-label">Открыть список работ</span><span aria-hidden="true" class="section-fold-arrow"></span></summary><div class="section-fold-body">
 <div class="task-list" id="safetyList">
 <details class="task"><summary>Анализ рабочего места пользователя</summary><div class="task-body">
@@ -1814,75 +1814,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  // Переключение темы с сохранением выбора в браузере.
-  const themeButton = $('#themeToggle');
-  const applyTheme = (dark) => {
-    document.body.classList.toggle('dark-theme', dark);
-    if (themeButton) {
-      themeButton.setAttribute('aria-pressed', String(dark));
-      $('.theme-label', themeButton).textContent = dark ? 'Светлая тема' : 'Тёмная тема';
-      $('.theme-icon', themeButton).textContent = dark ? '☼' : '◐';
-      themeButton.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
-    }
-  };
-  try { applyTheme(localStorage.getItem('pc-guide-theme') === 'dark'); }
-  catch { applyTheme(false); }
-  themeButton?.addEventListener('click', () => {
-    const dark = !document.body.classList.contains('dark-theme');
-    applyTheme(dark);
-    try { localStorage.setItem('pc-guide-theme', dark ? 'dark' : 'light'); } catch {}
-  });
+  // На сайте используется только светлая тема.\n  document.body.classList.remove('dark-theme');\n  try { localStorage.setItem('pc-guide-theme', 'light'); } catch {}
 
   // Поиск по всему содержимому тематических разделов: заданиям, таблицам, спискам и карточкам.
   const search = $('#search');
   const clearSearch = $('#clearSearch');
   const searchCount = $('#searchCount');
+  const assignmentResultCount = $('#assignmentResultCount');
   const empty = $('#empty');
-  const searchSections = $$('.section');
-  const normalizeSearchText = value => (value || '')
-    .toLocaleLowerCase()
-    .replace(/ё/g, 'е')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[\s\u00a0]+/g, ' ')
-    .trim();
+  const assignmentSections = $$('#assignments > .section');
+  const normalizeSearchText = value => (value || '').toLocaleLowerCase().replace(/ё/g,'е').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[\\s\\u00a0]+/g,' ').trim();
   const updateSearch = () => {
-    const query = normalizeSearchText(search?.value || '');
-    const words = query.split(' ').filter(Boolean);
-    let shown = 0;
-    searchSections.forEach(section => {
-      const text = normalizeSearchText(section.textContent);
-      const matches = !words.length || words.every(word => text.includes(word));
-      section.style.display = matches ? '' : 'none';
-      if (matches && query) {
-        shown++;
-        section.querySelectorAll('details.task').forEach(task => {
-          if (words.every(word => normalizeSearchText(task.textContent).includes(word))) task.open = true;
-        });
-      }
+    const query=normalizeSearchText(search?.value||''); const words=query.split(' ').filter(Boolean);
+    let total=0,found=0;
+    assignmentSections.forEach(section=>{
+      const tasks=$$('details.task',section); let sectionFound=0;
+      tasks.forEach(task=>{total++;const matches=!words.length||words.every(word=>normalizeSearchText(task.textContent).includes(word));task.style.display=matches?'':'none';if(matches)sectionFound++;if(query&&matches)task.open=true;});
+      const heading=normalizeSearchText(section.querySelector('.section-head')?.textContent);
+      const sectionMatches=!words.length||sectionFound>0||words.every(word=>heading.includes(word));
+      section.style.display=sectionMatches?'':'none';
+      if(query&&sectionFound){const fold=$('.section-fold',section);if(fold)fold.open=true;}
+      found+=sectionFound;
     });
-    if (empty) empty.style.display = (!query || shown > 0) ? 'none' : 'block';
-    if (searchCount) {
-      searchCount.textContent = query
-        ? (shown ? `Найдено в разделах: ${shown}` : 'Ничего не найдено')
-        : 'Все материалы';
-    }
+    if(empty)empty.style.display=(!query||found>0)?'none':'block';
+    if(searchCount)searchCount.textContent=query?(found?'Найдено работ: '+found:'Ничего не найдено'):'Все материалы';
+    if(assignmentResultCount)assignmentResultCount.textContent='Найдено работ: '+found+' из '+total;
   };
-  search?.addEventListener('input', updateSearch);
-  clearSearch?.addEventListener('click', () => {
-    if (!search) return;
-    search.value = '';
-    updateSearch();
-    search.focus();
-  });
-  document.addEventListener('keydown', event => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault(); search?.focus();
-    }
-    if (event.key === 'Escape' && document.activeElement === search && search.value) {
-      search.value = ''; updateSearch();
-    }
-  });
-
+  search?.addEventListener('input',updateSearch);
+  clearSearch?.addEventListener('click',()=>{if(!search)return;search.value='';updateSearch();search.focus();});
+  $('#collapseAllAssignments')?.addEventListener('click',()=>{$$('#assignments details.section-fold').forEach(x=>x.open=false);$$('#assignments details.task').forEach(x=>x.open=false);});
+  $('#expandAllAssignments')?.addEventListener('click',()=>{$$('#assignments details.section-fold').forEach(x=>x.open=true);$$('#assignments details.task').forEach(x=>{if(x.style.display!=='none')x.open=true;});});
+  updateSearch();
+  document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();search?.focus();}if(event.key==='Escape'&&document.activeElement===search&&search.value){search.value='';updateSearch();}});
   // Отдельный просмотр практического задания.
   const practiceMenu = $('#practiceMenu');
   const practiceTasks = $('#practiceTasks');
@@ -2751,5 +2714,20 @@ body.dark-theme #car3d .car-work-card .model-description {
 }
 </style>
 
-</body>
+<style id="pc-guide-light-only-and-friend-style">
+body,body.dark-theme{background:#f4f1eb!important;color:#242830!important;color-scheme:light!important}
+body.dark-theme header,body.dark-theme main,body.dark-theme .section,body.dark-theme .intro,body.dark-theme .search-wrap,body.dark-theme .project-card,body.dark-theme .demo-card,body.dark-theme .tech-card,body.dark-theme .uxui-card,body.dark-theme .task,body.dark-theme .review-card,body.dark-theme .review-item{background:#fffdf9!important;color:#242830!important;border-color:#e5ded4!important}
+#themeToggle,.site-tools{display:none!important}
+header{background:#fffdf9!important;color:#242830!important}
+header .top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+.brand-block{min-width:0}.menu-trigger{flex:0 0 auto}
+#assignments>.section-head:after{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-family:Arial,sans-serif!important;font-size:36px!important;font-weight:800!important;line-height:1!important;padding:0 0 5px!important;box-sizing:border-box!important}
+.assignment-toolbar{margin:14px 0 26px;display:grid;gap:14px}
+.assignment-result-count{font-weight:700;color:#575d66;font-size:15px}
+.assignment-toolbar-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.assignment-toolbar-buttons button{min-height:52px;padding:12px 22px;border:1.5px solid #34383e;border-radius:8px;background:transparent;color:#242830;font-weight:800;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.assignment-toolbar-buttons button:hover{background:#242830;color:#fff}
+.search-wrap{margin:16px 0 18px!important}.search-input-row input{background:#fff!important;color:#242830!important}
+@media(max-width:600px){header .top{padding:14px 18px!important}.brand{font-size:clamp(23px,7vw,32px)!important}.tagline{font-size:12px!important}.assignment-toolbar-buttons{display:grid;grid-template-columns:1fr}.assignment-toolbar-buttons button{width:100%}}
+</style></body>
 </html>
