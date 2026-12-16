@@ -962,7 +962,7 @@ button, a, input, textarea, select { font-feature-settings:'kern' 1; }
 <div class="top">
 <div class="brand-block"><div class="brand">Даурен <span>Альтаир</span></div><div class="tagline">Компьютеры, устройства и техника безопасности</div></div>
 <button aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню" class="menu-trigger" id="menuTrigger" title="Открыть меню" type="button">
-<span></span><span></span><span></span>
+<span></span><span></span><span></span><b class="menu-trigger-label">МЕНЮ</b>
 </button>
 </div>
 <div aria-hidden="true" class="menu-backdrop" id="menuBackdrop"></div>
@@ -2729,5 +2729,22 @@ header .top{display:flex!important;align-items:center!important;justify-content:
 .assignment-toolbar-buttons button:hover{background:#242830;color:#fff}
 .search-wrap{margin:16px 0 18px!important}.search-input-row input{background:#fff!important;color:#242830!important}
 @media(max-width:600px){header .top{padding:14px 18px!important}.brand{font-size:clamp(23px,7vw,32px)!important}.tagline{font-size:12px!important}.assignment-toolbar-buttons{display:grid;grid-template-columns:1fr}.assignment-toolbar-buttons button{width:100%}}
+</style><style id="pc-guide-menu-black-lines-label">
+.menu-trigger{
+  flex:0 0 auto!important;width:auto!important;min-width:112px!important;height:48px!important;
+  padding:0 13px!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:4px!important;
+  border:1px solid #d9d5ce!important;border-radius:12px!important;
+  background:#fff!important;box-shadow:0 5px 16px rgba(25,25,25,.08)!important;
+}
+.menu-trigger span{display:block!important;width:20px!important;height:2.5px!important;
+  margin:0!important;border-radius:2px!important;background:#17191d!important;flex:0 0 20px!important}
+.menu-trigger span:nth-child(2){width:20px!important;margin:0!important}
+.menu-trigger .menu-trigger-label{margin-left:8px!important;color:#17191d!important;
+  font-size:14px!important;font-weight:800!important;letter-spacing:.08em!important;
+  line-height:1!important;white-space:nowrap!important}
+.menu-trigger:hover{background:#f4f1eb!important;transform:translateY(-1px)}
+.menu-trigger[aria-expanded="true"] span{background:#17191d!important}
+@media(max-width:600px){.menu-trigger{min-width:108px!important;height:46px!important;padding:0 11px!important}.menu-trigger span{width:18px!important;flex-basis:18px!important}.menu-trigger span:nth-child(2){width:18px!important}.menu-trigger .menu-trigger-label{font-size:13px!important}}
 </style></body>
 </html>
