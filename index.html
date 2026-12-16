@@ -955,6 +955,42 @@ button, a, input, textarea, select { font-feature-settings:'kern' 1; }
 #reviewsSearch,#reviewsSort{min-height:48px;border:1px solid var(--line,#e7e0d8);border-radius:12px;padding:10px 14px;background:var(--card,#fffdf9);color:var(--text,#352e27);font:inherit}
 @media(max-width:560px){.reviews-controls{grid-template-columns:1fr!important}}
 </style>
+
+<style id="pc-guide-static-menu-icon-no-animation">
+/* Static hamburger: three parallel lines, no morphing or motion */
+.menu-trigger{
+  position:relative!important; display:flex!important; flex-direction:row!important;
+  align-items:center!important; justify-content:flex-start!important;
+  gap:0!important; width:200px!important; min-width:200px!important;
+  height:58px!important; padding:0 20px 0 66px!important;
+  border-radius:18px!important; transform:none!important;
+  transition:none!important; animation:none!important;
+}
+.menu-trigger span,
+.menu-trigger span:nth-child(2),
+.menu-trigger[aria-expanded="true"] span:first-child,
+.menu-trigger[aria-expanded="true"] span:nth-child(2),
+.menu-trigger[aria-expanded="true"] span:last-child{
+  position:absolute!important; left:21px!important;
+  display:block!important; width:27px!important; height:3px!important;
+  margin:0!important; padding:0!important; opacity:1!important;
+  border-radius:4px!important; background:#171717!important;
+  transform:none!important; transition:none!important; animation:none!important;
+}
+.menu-trigger span:first-child{top:calc(50% - 8px)!important}
+.menu-trigger span:nth-child(2){top:calc(50% - 1px)!important}
+.menu-trigger span:nth-child(3){top:calc(50% + 6px)!important}
+.menu-trigger-label{display:block!important; position:static!important; color:#171717!important; font-weight:800!important; font-size:16px!important; letter-spacing:.04em!important}
+.menu-trigger:hover,.menu-trigger:active{transform:none!important; box-shadow:0 8px 22px rgba(0,0,0,.12)!important}
+.menu-backdrop,header#top nav#mainMenu,header#top nav#mainMenu a{
+ transition:none!important; animation:none!important; backdrop-filter:none!important;
+}
+.menu-backdrop{backdrop-filter:none!important}
+header#top nav#mainMenu{transition:none!important}
+@media(max-width:700px){
+ .menu-trigger{width:200px!important; min-width:200px!important; height:56px!important}
+}
+</style>
 </head>
 <body class="portfolio-home">
 <div aria-hidden="true" id="scrollProgress"></div>
