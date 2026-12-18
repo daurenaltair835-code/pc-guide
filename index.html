@@ -3342,6 +3342,11 @@ header#top nav#mainMenu a{position:relative!important;z-index:1!important}
   header#top nav#mainMenu a:hover{transform:none!important}
   body.menu-is-open{overflow:hidden!important}
 }
+/* Hide the mobile drawer completely while closed so its heading cannot leak into the page. */
+@media(max-width:700px){
+  header#top nav#mainMenu:not(.is-open){display:none!important}
+  header#top nav#mainMenu.is-open{display:flex!important}
+}
 </style>
 
 </body>
