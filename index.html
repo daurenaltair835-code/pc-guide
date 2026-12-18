@@ -2980,5 +2980,37 @@ header#top .brand span{
 }
 </style>
 
+
+<style id="pc-guide-hero-buttons-and-image-fit">
+.hero .hero-inner{
+  width:min(100%,1180px)!important;
+  box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+  column-gap:clamp(28px,4vw,56px)!important;
+}
+.hero .hero-visual{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+}
+.hero .hero-visual img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;object-fit:cover!important;
+}
+.hero .hero-inner>a[href="#reviews"]{
+  grid-column:1!important;grid-row:4!important;
+  justify-self:start!important;margin:0!important;
+}
+.hero .hero-inner>a.hero-secondary{
+  grid-column:1!important;grid-row:4!important;
+  justify-self:start!important;margin:0 0 0 220px!important;
+  align-self:start!important;
+}
+@media(max-width:760px){
+ .hero .hero-inner{width:100%!important;grid-template-columns:minmax(0,1fr)!important}
+ .hero .hero-inner>a[href="#reviews"]{grid-row:auto!important;margin:0 8px 0 0!important}
+ .hero .hero-inner>a.hero-secondary{grid-row:auto!important;margin:0!important}
+}
+</style>
+
 </body>
 </html>
