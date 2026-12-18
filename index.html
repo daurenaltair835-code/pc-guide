@@ -1004,7 +1004,7 @@ header#top nav#mainMenu{transition:none!important}
 <div aria-hidden="true" class="menu-backdrop" id="menuBackdrop"></div>
 <nav aria-hidden="true" aria-label="Основное меню" id="mainMenu">
 <div class="menu-drawer-heading"><div><span class="menu-kicker">ДАУРЕН АЛЬТАИР</span><strong>Навигация</strong><small>Выберите нужный раздел портфолио</small></div><span class="menu-heading-mark">✳</span></div>
-<a href="#home">Главная</a><a href="#assignments">Все задания</a><a href="#projects">Прототипы Figma</a><a href="#site-tech">Работа над сайтом</a><a href="#site-features">Функции сайта</a><a href="#uxui">UX/UI-принципы</a><a href="#car3d">Blender 3D</a><a href="#reviews">Отзывы</a>
+<a href="#home">Главная</a><a href="#safety">Безопасность</a><a href="#assignments">Задания</a><a href="#os">ОС и ПО</a><a href="#security">Инфобезопасность</a><a href="#projects">Figma</a><a href="#uxui">UX/UI</a><a href="#car3d">Blender</a><a href="#site-tech">Сайт</a><a href="#reviews">Отзывы</a>
 </nav>
 <div class="site-tools" id="siteTools">
 <span class="site-tools-note">Портфолио учебной практики · WD-135</span>
@@ -3072,5 +3072,25 @@ header#top .brand-block .brand span{
 }
 </style>
 
+<style id="pc-guide-desktop-horizontal-navigation">
+@media(min-width:701px){
+header#top{display:flex!important;align-items:center!important;gap:22px!important;padding:14px max(24px,calc((100% - 1320px)/2))!important;min-height:82px!important;box-sizing:border-box!important}
+header#top .top{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;padding:0!important;margin:0!important}
+header#top .brand-block{flex:0 0 auto!important}
+header#top .menu-trigger,header#top .menu-backdrop{display:none!important}
+header#top nav#mainMenu{position:static!important;inset:auto!important;transform:none!important;visibility:visible!important;pointer-events:auto!important;display:flex!important;flex:1 1 auto!important;justify-content:flex-end!important;align-items:center!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:3px!important;width:auto!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+header#top .menu-drawer-heading{display:none!important}
+header#top nav#mainMenu a{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;flex:0 1 auto!important;white-space:nowrap!important;padding:9px 8px!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:#fffaf2!important;font-size:clamp(10px,.8vw,12px)!important;font-weight:750!important;line-height:1.2!important;text-decoration:none!important}
+header#top nav#mainMenu a::before{display:none!important;content:none!important}
+header#top nav#mainMenu a:hover{background:rgba(255,250,242,.13)!important;color:#fff!important;transform:none!important}
+}
+@media(min-width:701px) and (max-width:1050px){
+header#top{gap:10px!important;padding-left:16px!important;padding-right:16px!important}
+header#top nav#mainMenu{justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:none!important}
+header#top nav#mainMenu::-webkit-scrollbar{display:none!important}
+header#top nav#mainMenu a{padding:8px 6px!important;font-size:10px!important}
+header#top .brand{font-size:22px!important}
+}
+</style>
 </body>
 </html>
