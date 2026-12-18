@@ -3353,6 +3353,20 @@ header#top nav#mainMenu a{position:relative!important;z-index:1!important}
     pointer-events:auto!important;
   }
 }
+/* Final mobile drawer stacking/visibility correction. */
+@media(max-width:700px){
+  header#top nav#mainMenu{z-index:1308!important}
+  header#top .menu-backdrop{z-index:1302!important}
+  header#top nav#mainMenu .menu-drawer-heading{display:none!important}
+  header#top nav#mainMenu a{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;z-index:1!important;flex:0 0 auto!important;
+  }
+  header#top nav#mainMenu.is-open{
+    clip-path:none!important;visibility:visible!important;opacity:1!important;
+    pointer-events:auto!important;
+  }
+}
 </style>
 
 </body>
