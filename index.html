@@ -2872,5 +2872,59 @@ footer .github-repo-link{
 }
 </style>
 
+
+<style id="pc-guide-fuller-content-cards-and-white-name">
+/* Make the content cards feel balanced and less sparse */
+#uxui .uxui-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px!important;
+  align-items:stretch!important;
+}
+#uxui .uxui-card{
+  min-height:100%!important;
+  padding:24px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:8px!important;
+}
+#uxui .uxui-card h3{margin:2px 0 3px!important}
+#uxui .uxui-card p{line-height:1.65!important}
+#uxui .uxui-example{
+  margin-top:auto!important;
+  padding:14px 15px!important;
+  line-height:1.6!important;
+}
+#uxui .uxui-card:last-child{
+  grid-column:1 / -1!important;
+  width:calc(50% - 9px)!important;
+  justify-self:center!important;
+}
+#site-features .feature-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+  align-items:stretch!important;
+}
+#site-features .feature-item{
+  min-height:132px!important;
+  padding:22px!important;
+  align-items:flex-start!important;
+}
+#site-features .feature-item p{line-height:1.65!important}
+header#top .brand,
+header#top .brand span{
+  color:#fffdf7!important;
+}
+@media(max-width:760px){
+  #uxui .uxui-grid,#site-features .feature-list{
+    grid-template-columns:1fr!important;
+  }
+  #uxui .uxui-card:last-child{
+    grid-column:auto!important;width:100%!important;
+  }
+}
+</style>
+
 </body>
 </html>
