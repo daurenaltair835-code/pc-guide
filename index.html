@@ -2926,5 +2926,59 @@ header#top .brand span{
 }
 </style>
 
+
+<style id="pc-guide-hero-balanced-layout">
+/* Balanced desktop hero: text and workspace image share the available width */
+.hero{
+  padding:clamp(58px,7vw,96px) 24px 76px!important;
+}
+.hero-inner{
+  max-width:1180px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(360px,.95fr)!important;
+  grid-template-rows:auto auto auto auto!important;
+  column-gap:clamp(34px,5vw,76px)!important;
+  align-items:center!important;
+}
+.hero-eyebrow{grid-column:1!important;grid-row:1!important;margin:0 0 18px!important}
+.hero h1{
+  grid-column:1!important;grid-row:2!important;
+  max-width:620px!important;margin:0 0 18px!important;
+  font-size:clamp(48px,5.3vw,76px)!important;line-height:1.02!important;
+}
+.hero p{
+  grid-column:1!important;grid-row:3!important;
+  max-width:540px!important;margin:0 0 24px!important;
+  font-size:17px!important;line-height:1.75!important;
+}
+.hero-visual{
+  grid-column:2!important;grid-row:1 / 5!important;
+  width:100%!important;height:clamp(300px,34vw,440px)!important;
+  margin:0!important;border-radius:26px!important;
+  box-shadow:0 24px 60px rgba(55,39,25,.15)!important;
+}
+.hero > .hero-inner > a{
+  grid-row:4!important;justify-self:start!important;
+  align-self:start!important;margin:0 10px 0 0!important;
+}
+.hero > .hero-inner > a[href="#reviews"]{grid-column:1!important}
+.hero > .hero-inner > a.hero-secondary{
+  grid-column:1!important;margin-top:58px!important;margin-left:190px!important;
+}
+@media(max-width:760px){
+  .hero{padding:48px 18px 54px!important}
+  .hero-inner{
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;gap:0!important;
+  }
+  .hero-eyebrow{margin-bottom:16px!important}
+  .hero h1{font-size:clamp(40px,10vw,58px)!important;margin-bottom:16px!important}
+  .hero p{font-size:15px!important;margin-bottom:18px!important}
+  .hero-visual{width:100%!important;height:clamp(175px,48vw,260px)!important;margin:4px 0 18px!important}
+  .hero > .hero-inner > a{display:inline-block!important;align-self:flex-start!important;margin:0 8px 0 0!important}
+  .hero > .hero-inner > a.hero-secondary{margin:0!important}
+}
+</style>
+
 </body>
 </html>
