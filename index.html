@@ -2287,6 +2287,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (empty) empty.classList.add('portfolio-page-hidden');
     closeMenu();
     if (target) {
+      const workFold = target.querySelector(':scope > .section-fold');
+      if (workFold) workFold.open = true;
       let backButton = target.querySelector(':scope > .portfolio-back-home');
       if (!backButton) {
         backButton = document.createElement('button');
@@ -3661,6 +3663,103 @@ body.portfolio-subpage #assignments.assignment-parent-active > .portfolio-nested
     line-height:1!important;
     white-space:nowrap!important;
   }
+}
+</style>
+
+
+<style id="pc-guide-assignment-accordion-polish">
+/* Assignment category cards: clear down chevron; the destination opens its work list smoothly. */
+#assignments .assignment-categories{display:grid;gap:14px}
+#assignments .assignment-category{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  min-height:112px!important;
+  padding:20px 76px 20px 22px!important;
+  border-radius:22px!important;
+  overflow:hidden!important;
+}
+#assignments .assignment-category::after{
+  content:"";
+  position:absolute;
+  right:20px;
+  top:50%;
+  width:38px;
+  height:38px;
+  margin-top:-19px;
+  border:1px solid #e1d4c4;
+  border-radius:50%;
+  background:#f3eadf;
+  box-shadow:0 2px 7px rgba(70,50,30,.06);
+}
+#assignments .assignment-category::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  right:33px;
+  top:calc(50% - 7px);
+  width:12px;
+  height:12px;
+  border-right:2.5px solid #80664c;
+  border-bottom:2.5px solid #80664c;
+  transform:rotate(45deg);
+  pointer-events:none;
+}
+#assignments .assignment-category:hover::before{top:calc(50% - 4px)}
+#assignments .assignment-category strong{font-size:18px!important;line-height:1.35!important}
+#assignments .assignment-category span{font-size:15px!important;line-height:1.55!important}
+#assignments .assignment-category:focus-visible{outline:3px solid #b98b5c;outline-offset:3px}
+/* Make the question tile balanced and centered. */
+#assignments > .section-head{align-items:center!important;gap:14px!important;min-height:72px!important}
+#assignments > .section-head::before{
+  flex:0 0 58px!important;
+  width:58px!important;
+  height:58px!important;
+  border-radius:17px!important;
+  border:1px solid #e7d4bf!important;
+  background-color:#fff0e5!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Arial,sans-serif' font-size='48' font-weight='700' fill='%23e87832'%3E%3F%3C/text%3E%3C/svg%3E")!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-size:34px 34px!important;
+}
+/* Smoothly reveal the section work list; task summaries keep plus/minus controls. */
+.section-fold{overflow:hidden!important}
+.section-fold .section-fold-body{overflow:hidden!important}
+.task summary{padding-right:52px!important}
+.task summary::after{
+  content:"＋"!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  right:14px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  width:28px!important;
+  height:28px!important;
+  border:1px solid #e5d8c9!important;
+  border-radius:50%!important;
+  background:#f5eee5!important;
+  color:#80664c!important;
+  font-size:20px!important;
+  line-height:1!important;
+  transition:transform .25s ease,background .25s ease!important;
+}
+.task[open] summary::after{
+  content:"−"!important;
+  transform:translateY(-50%) rotate(180deg)!important;
+  background:#eadbc9!important;
+}
+@media(max-width:700px){
+  #assignments .assignment-category{min-height:108px!important;padding:18px 68px 18px 18px!important;border-radius:20px!important}
+  #assignments .assignment-category::after{right:15px;width:34px;height:34px;margin-top:-17px}
+  #assignments .assignment-category::before{right:27px;top:calc(50% - 6px);width:10px;height:10px}
+  #assignments > .section-head::before{flex-basis:56px!important;width:56px!important;height:56px!important;background-size:32px 32px!important}
+  header#top .menu-trigger{transform:translateX(7px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #assignments .assignment-category,#assignments .assignment-category::before,.task summary::after{transition:none!important}
 }
 </style>
 
