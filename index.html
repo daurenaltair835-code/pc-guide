@@ -1023,6 +1023,16 @@ header#top nav#mainMenu{transition:none!important}
 
 <section class="section assignments-page" id="assignments">
 <div class="section-head"><div><h2>Все задания</h2><p>Выберите отдельную тему, чтобы открыть её материалы и практические работы.</p></div></div>
+<div class="assignment-categories" id="pc-guide-restored-assignment-category-links" aria-label="Разделы учебных заданий">
+<a class="assignment-category" href="#safety"><strong>Техника безопасности</strong><span>Правила рабочего места и безопасная работа</span></a>
+<a class="assignment-category" href="#hardware"><strong>Устройство и диагностика ПК</strong><span>Компоненты, характеристики и обслуживание</span></a>
+<a class="assignment-category" href="#os"><strong>Операционные системы</strong><span>Установка, настройка и сравнение ОС</span></a>
+<a class="assignment-category" href="#software"><strong>Программное обеспечение</strong><span>Программы, драйверы и защита компьютера</span></a>
+<a class="assignment-category" href="#security"><strong>Информационная безопасность</strong><span>Защита данных, резервное копирование и сборка ПК</span></a>
+<a class="assignment-category" href="#practice"><strong>Практическая диагностика</strong><span>Диагностика ПК, периферия и виртуальные машины</span></a>
+<a class="assignment-category" href="#questions"><strong>Подготовка к вопросам</strong><span>Краткие ответы и повторение учебного материала</span></a>
+</div>
+
 
 <div class="search-wrap"><div class="search-heading"><label for="search">Поиск по портфолио</label><span aria-live="polite" id="searchCount">Все материалы</span></div>
 <div class="search-input-row"><span aria-hidden="true" class="search-symbol">⌕</span>
@@ -3582,6 +3592,72 @@ body.portfolio-subpage #assignments.assignment-parent-active > .portfolio-nested
     box-sizing:border-box!important;
   }
   header#top .menu-trigger-label{font-size:13px!important;letter-spacing:.1em!important}
+}
+</style>
+
+
+<style id="pc-guide-mobile-header-alignment-fix">
+@media (max-width:700px){
+  header#top .top{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    width:100%!important;
+  }
+  header#top .brand-block{
+    flex:1 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+  header#top .brand{
+    display:block!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    font-size:clamp(21px,5.8vw,25px)!important;
+    line-height:1.12!important;
+    letter-spacing:-.04em!important;
+  }
+  header#top .brand span{white-space:nowrap!important}
+  header#top .tagline{
+    max-width:100%!important;
+    font-size:12px!important;
+    line-height:1.35!important;
+  }
+  header#top .menu-trigger{
+    display:flex!important;
+    flex:0 0 126px!important;
+    width:126px!important;
+    min-width:126px!important;
+    max-width:126px!important;
+    height:56px!important;
+    padding:0 10px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:9px!important;
+    box-sizing:border-box!important;
+  }
+  header#top .menu-trigger span{
+    position:relative!important;
+    top:auto!important;
+    left:auto!important;
+    display:block!important;
+    flex:0 0 20px!important;
+    width:20px!important;
+    height:2.5px!important;
+    margin:0!important;
+    transform:none!important;
+  }
+  header#top .menu-trigger-label{
+    display:block!important;
+    position:static!important;
+    font-size:12px!important;
+    letter-spacing:.08em!important;
+    line-height:1!important;
+    white-space:nowrap!important;
+  }
 }
 </style>
 
