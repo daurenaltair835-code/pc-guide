@@ -1022,7 +1022,17 @@ header#top nav#mainMenu{transition:none!important}
 <div class="intro"><h2>О проекте</h2><p>Меня зовут Даурен Альтаир. Это портфолио учебной практики группы WD-135. Здесь собраны конспекты, практические задания, прототипы интерфейсов и результаты работы в Blender.</p><div class="stats"><span class="stat">Учебное портфолио</span><span class="stat">3 UX/UI-проекта</span><span class="stat">3D-модель Blender</span><span class="stat">Адаптивный интерфейс</span></div></div>
 
 <section class="section assignments-page" id="assignments">
-<div class="section-head"><div><h2>Все задания</h2><p>Все задания и ответы собраны вместе по тематическим подразделам.</p></div></div><div class="search-wrap"><div class="search-heading"><label for="search">Поиск по портфолио</label><span aria-live="polite" id="searchCount">Все материалы</span></div>
+<div class="section-head"><div><h2>Все задания</h2><p>Выберите отдельную тему, чтобы открыть её материалы и практические работы.</p></div></div>
+<div class="assignment-categories" aria-label="Разделы учебных заданий">
+<a class="assignment-category" href="#safety"><strong>Техника безопасности</strong><span>Правила рабочего места и безопасная работа</span><b>Открыть раздел →</b></a>
+<a class="assignment-category" href="#hardware"><strong>Устройство и диагностика ПК</strong><span>Компоненты, характеристики и обслуживание</span><b>Открыть раздел →</b></a>
+<a class="assignment-category" href="#os"><strong>Операционные системы</strong><span>Установка, настройка и сравнение ОС</span><b>Открыть раздел →</b></a>
+<a class="assignment-category" href="#software"><strong>Программное обеспечение</strong><span>Программы, инструменты и защита компьютера</span><b>Открыть раздел →</b></a>
+<a class="assignment-category" href="#security"><strong>Информационная безопасность</strong><span>Защита данных, лицензии и резервное копирование</span><b>Открыть раздел →</b></a>
+<a class="assignment-category" href="#practice"><strong>Практическая диагностика</strong><span>Практические работы и виртуальные машины</span><b>Открыть раздел →</b></a>
+<a class="assignment-category" href="#questions"><strong>Подготовка к вопросам</strong><span>Краткие ответы и материалы для повторения</span><b>Открыть раздел →</b></a>
+</div>
+<div class="search-wrap"><div class="search-heading"><label for="search">Поиск по портфолио</label><span aria-live="polite" id="searchCount">Все материалы</span></div>
 <div class="search-input-row"><span aria-hidden="true" class="search-symbol">⌕</span>
 <input aria-label="Поиск по материалам" id="search" placeholder="Например: монитор, память, Windows, BIOS..." type="search"/>
 <button aria-label="Очистить поиск" id="clearSearch" title="Очистить поиск" type="button">×</button></div></div><div class="assignment-toolbar" aria-label="Управление списком заданий"><div class="assignment-result-count" id="assignmentResultCount" aria-live="polite">Найдено работ: 0</div><div class="assignment-toolbar-buttons"><button type="button" id="collapseAllAssignments">Свернуть все</button><button type="button" id="expandAllAssignments">Развернуть все</button></div></div>
@@ -2237,6 +2247,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const main = document.querySelector('main');
   const home = document.getElementById('home');
   const sections = [...document.querySelectorAll('main > section.section')];
+  const allSections = [...document.querySelectorAll('main section.section')];
   const menu = document.getElementById('mainMenu');
   const trigger = document.getElementById('menuTrigger');
   const backdrop = document.getElementById('menuBackdrop');
@@ -2252,11 +2263,17 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   function showPage(id, updateHistory=true) {
     const isHome = !id || id === 'home';
-    const target = sections.find(section => section.id === id);
+    const target = allSections.find(section => section.id === id);
     if (!isHome && !target) return;
+    const page = target ? (target.parentElement.closest('section.section') || target) : null;
+    const nestedTarget = !!target && target !== page;
     document.body.classList.toggle('portfolio-home', isHome);
     document.body.classList.toggle('portfolio-subpage', !isHome);
-    sections.forEach(section => section.classList.toggle('portfolio-page-active', section === target));
+    sections.forEach(section => {
+      section.classList.toggle('portfolio-page-active', section === page);
+      section.classList.toggle('assignment-parent-active', section.id === 'assignments' && nestedTarget);
+    });
+    allSections.forEach(section => section.classList.toggle('portfolio-nested-active', nestedTarget && section === target));
     document.querySelectorAll('#mainMenu a[href^="#"]').forEach(link => {
       const active = link.getAttribute('href') === '#' + (isHome ? 'home' : id);
       link.classList.toggle('is-active', active);
@@ -2282,17 +2299,17 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({top:0,behavior:'smooth'});
     document.title = isHome ? 'PC Guide — учебное портфолио Даурена Альтаира' : (target.querySelector('h2')?.textContent.trim() || 'Раздел портфолио') + ' — PC Guide';
   }
-  document.querySelectorAll('#mainMenu a[href^="#"], #home a[href^="#"]').forEach(link => {
+  document.querySelectorAll('#mainMenu a[href^="#"], #home a[href^="#"], #assignments .assignment-category[href^="#"]').forEach(link => {
     link.addEventListener('click', event => {
       const id = link.getAttribute('href').slice(1);
-      if (id === 'home' || sections.some(section => section.id === id)) {
+      if (id === 'home' || allSections.some(section => section.id === id)) {
         event.preventDefault(); showPage(id);
       }
     });
   });
   window.addEventListener('popstate', () => showPage(location.hash.slice(1) || 'home', false));
   const initial = location.hash.slice(1);
-  showPage(sections.some(section => section.id === initial) ? initial : 'home', false);
+  showPage(allSections.some(section => section.id === initial) ? initial : 'home', false);
 })();
 </script>
 <style id="pc-guide-centered-menu-no-icons">
@@ -3431,5 +3448,20 @@ header#top nav#mainMenu a{position:relative!important;z-index:1!important}
   body.menu-is-open{overflow:hidden!important}
 }
 </style>
+<style id="pc-guide-assignment-sections-independent">
+.assignment-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px 0 30px}
+.assignment-category{display:flex;flex-direction:column;gap:8px;min-width:0;padding:20px 21px;border:1px solid var(--line);border-radius:17px;background:var(--surface,#fffdf9);color:var(--ink,#332b24);text-decoration:none;box-shadow:0 7px 22px rgba(69,48,30,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.assignment-category:hover{transform:translateY(-3px);border-color:#c6a783;box-shadow:0 12px 28px rgba(69,48,30,.09)}
+.assignment-category strong{font-size:18px;color:var(--deep,#3e3026);line-height:1.3}
+.assignment-category span{font-size:14px;color:var(--muted,#827568)}
+.assignment-category b{margin-top:auto;padding-top:7px;color:var(--accent,#a77b55);font-size:12px}
+body.portfolio-subpage #assignments:not(.assignment-parent-active) > section.section{display:none!important}
+body.portfolio-subpage #assignments:not(.assignment-parent-active) > .search-wrap,
+body.portfolio-subpage #assignments:not(.assignment-parent-active) > .assignment-toolbar{display:none!important}
+body.portfolio-subpage #assignments.assignment-parent-active > :not(.portfolio-nested-active){display:none!important}
+body.portfolio-subpage #assignments.assignment-parent-active > .portfolio-nested-active{display:block!important}
+@media(max-width:700px){.assignment-categories{grid-template-columns:1fr;gap:10px}.assignment-category{padding:17px}.assignment-category strong{font-size:16px}}
+</style>
+
 </body>
 </html>
