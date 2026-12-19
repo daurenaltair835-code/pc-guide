@@ -621,13 +621,7 @@ a,button,summary{ -webkit-tap-highlight-color:transparent }
   }
 }
 </style>
-<style id="language-switch-styles">
-.language-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid currentColor;border-radius:999px;margin-left:8px}
-.language-button{border:0;background:transparent;color:inherit;border-radius:999px;padding:6px 11px;font:700 12px Arial,sans-serif;cursor:pointer;opacity:.78;transition:background .2s,opacity .2s}
-.language-button:hover{opacity:1}.language-button.is-active{background:var(--accent,#b58b61);color:#fff;opacity:1}
-.language-button:focus-visible{outline:2px solid var(--accent,#b58b61);outline-offset:2px}
-@media(max-width:600px){.language-switch{margin-left:0}.site-tools{gap:8px;flex-wrap:wrap}}
-</style>
+
 <style>
 .review-star-picker{display:flex;align-items:center;gap:7px;margin:5px 0 18px;flex-wrap:wrap}
 .review-star{appearance:none;border:0;background:transparent;padding:2px 3px;font-size:34px;line-height:1;color:#c9c2b8;cursor:pointer;transition:color .18s ease,transform .18s ease}
@@ -957,10 +951,7 @@ main .section-visual img{display:block;width:100%;max-height:245px;object-fit:co
 </nav>
 <div class="site-tools" id="siteTools">
 <span class="site-tools-note">Портфолио учебной практики · WD-135</span>
-<div aria-label="Выбор языка" class="language-switch" role="group">
-<button aria-pressed="true" class="language-button is-active" data-language="ru" translate="no" type="button">RU</button>
-<button aria-pressed="false" class="language-button" data-language="en" translate="no" type="button">EN</button>
-</div>
+
 </div>
 </header>
 <section class="hero" id="home"><div class="hero-inner">
@@ -2135,129 +2126,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateSearch();
 });
-</script><script id="pc-guide-language-system">
-(function(){
-  const translations = {
-    'Компьютеры, устройства и техника безопасности':'Computers, devices and safety',
-    'Учебный проект · 2026':'Educational project · 2026',
-    'Главная':'Home','Техника безопасности':'Safety','Устройство и диагностика ПК':'PC Components & Diagnostics',
-    'Операционные системы':'Operating Systems','Программное обеспечение':'Software','Защита данных и сборка ПК':'Data Protection & PC Assembly',
-    'Практическая диагностика':'Practical Diagnostics','Подготовка к вопросам':'Review Questions','3D-модель машины':'3D Car Model',
-    'UX/UI-принципы':'UX/UI Principles','Проекты':'Projects','Интерактив':'Interactive Lab','Связь':'Contact',
-    'Портфолио учебной практики · WD-135':'Practical Training Portfolio · WD-135',
-    'УЧЕБНОЕ ПОРТФОЛИО · PC GUIDE':'STUDENT PORTFOLIO · PC GUIDE',
-    'Учись. Создавай. Развивайся.':'Learn. Create. Grow.',
-    'PC Guide — учебное портфолио с практическими материалами, проектами по UX/UI, 3D-моделированию и компьютерным технологиям.':'PC Guide is a student portfolio featuring practical materials, UX/UI projects, 3D modelling and computer technology.',
-    'Перейти к заданиям':'Explore Learning Materials','Посмотреть практические работы':'View Practical Work',
-    'О проекте':'About the Project',
-    'Меня зовут Даурен Альтаир. Это портфолио учебной практики группы WD-135. Здесь собраны конспекты, практические задания, прототипы интерфейсов и результаты работы в Blender.':'My name is Dauren Altair. This is the practical training portfolio for group WD-135. It includes notes, practical assignments, interface prototypes and Blender work.',
-    'Учебное портфолио':'Student Portfolio','3 UX/UI-проекта':'3 UX/UI Projects','3D-модель Blender':'Blender 3D Model','Адаптивный интерфейс':'Responsive Interface',
-    'Поиск по портфолио':'Search the Portfolio','Все материалы':'All materials','Поиск по материалам':'Search materials',
-    'Например: монитор, память, Windows, BIOS...':'E.g. monitor, memory, Windows, BIOS...','Очистить поиск':'Clear search',
-    'Раздел 1. Техника безопасности':'Section 1. Safety','Правила организации рабочего места и безопасной эксплуатации периферии':'Workspace setup and safe use of peripheral devices',
-    'Раздел 2. Устройство и диагностика ПК':'Section 2. PC Components and Diagnostics','Компоненты компьютера, характеристики и обслуживание оборудования':'Computer components, specifications and equipment maintenance',
-    'Раздел 3. Операционные системы и установка ОС':'Section 3. Operating Systems and Installation','Сравнение систем, подготовка компьютера, установка и первоначальная настройка':'Comparing systems, preparing a computer, installation and initial setup',
-    'Раздел 4. Программное обеспечение и защита ПК':'Section 4. Software and PC Protection','Антивирусы, офисные и мультимедийные программы, PDF, видеоконференции, резервное копирование и установка ПО':'Antivirus tools, office and multimedia applications, PDFs, video conferencing, backups and software installation',
-    'Раздел 5. Информационная безопасность, резервное копирование и сборка ПК':'Section 5. Information Security, Backups and PC Assembly',
-    'Лицензии, защита данных, восстановление информации и три комплекта компьютеров для разных профессий':'Licences, data protection, data recovery and three PC configurations for different professions',
-    'Раздел 6. Практическая диагностика и виртуальные машины':'Section 6. Practical Diagnostics and Virtual Machines',
-    'Выберите нужное задание — оно откроется отдельно, без необходимости листать весь сайт.':'Choose an assignment to open it separately without scrolling through the entire site.',
-    'Раздел 7. Подготовка к вопросам прошлой недели':'Section 7. Review Questions',
-    'Краткие ответы по съёмным накопителям, наушникам, эргономике, принтерам, сетевому оборудованию и безопасности.':'Short answers about removable storage, headphones, ergonomics, printers, network equipment and safety.',
-    '3D-работы в Blender':'3D Works in Blender',
-    'Интерактивная объёмная модель автомобиля, созданная для практической работы в Blender.':'An interactive 3D car model created as part of Blender practice.',
-    'Модель можно рассматривать с разных сторон прямо на сайте. Она работает без загрузки внешних библиотек и без подключения к интернету.':'You can view the model from different angles directly on the website. It works without downloading external libraries or connecting to the internet.',
-    'Заключение':'Conclusion',
-    'Соблюдение правил техники безопасности помогает предотвратить травмы и повреждение оборудования. Знание основных компонентов ПК и последовательная диагностика позволяют быстрее определить возможную причину неисправности. Любые действия, связанные с вскрытием оборудования, ремонтом электропитания или повреждённых кабелей, следует поручать специалистам.':'Following safety rules helps prevent injuries and equipment damage. Knowing the main PC components and using a systematic diagnostic process makes it easier to identify possible faults. Equipment disassembly and repairs involving power supplies or damaged cables should be handled by qualified specialists.',
-    'Основные принципы UX/UI-дизайна':'Core UX/UI Design Principles','Правила, которые помогают создавать понятные и удобные интерфейсы':'Principles for creating clear and user-friendly interfaces',
-    'Как создан PC Guide':'How PC Guide Was Built','Технологии и решения, которые использованы при разработке сайта':'Technologies and solutions used to build the website',
-    'Что можно попробовать на сайте':'Explore the Website','Небольшие интерактивные возможности, которые делают портфолио удобнее':'Interactive features that make the portfolio easier to use',
-    'Отзывы посетителей':'Visitor Reviews','Оценки и впечатления пользователей о PC Guide':'Users’ ratings and impressions of PC Guide',
-    'Мои проекты':'My Projects','Три UX/UI-прототипа, созданных в рамках учебной практики':'Three UX/UI prototypes created during practical training',
-    'TechStore':'TechStore','Интернет-магазин техники: главная страница, карточка товара и корзина с оформлением заказа.':'An electronics store with a home page, product page and checkout cart.',
-    'EduSpace':'EduSpace','Платформа онлайн-обучения: главная страница, курс Python и личный кабинет студента.':'An online learning platform with a home page, Python course and student dashboard.',
-    'Обучение':'Learning','Обучающий UX/UI-прототип с главной страницей и учебными экранами.':'An educational UX/UI prototype with a home page and learning screens.',
-    '3 экрана':'3 screens','Учебный проект':'Student Project','Открыть в Figma ↗':'Open in Figma ↗',
-    'PC Guide':'PC Guide','Даурен Альтаир · WD-135':'Dauren Altair · WD-135','Учебное портфолио · 2026':'Student Portfolio · 2026','Создано в рамках учебной практики':'Created as part of practical training',
-    'Открыть список заданий':'Open assignment list','Основные требования':'Key Requirements','Важно:':'Important:','Вывод:':'Conclusion:',
-    'Назначение':'Purpose','Преимущества':'Advantages','Особенности':'Features','Обновления':'Updates','Описание':'Description',
-    'Проблема':'Issue','Возможная причина':'Possible cause','Способ устранения':'Solution','Устройство':'Device','Критерий':'Criteria',
-    'Параметр':'Parameter','Компонент':'Component','Программа':'Application','Рекомендация:':'Recommendation:',
-    'Пример выбора':'Example Configuration','Почему выбран':'Why It Was Chosen','Итого ориентировочно':'Estimated Total',
-    'Без учёта лицензии ОС и доставки':'Excluding OS licence and delivery','В PC Guide:':'In PC Guide:','Пример в PC Guide:':'Example in PC Guide:',
-    'Цель:':'Objective:','Внутреннее':'Internal','Внешнее':'External','Процессор':'Processor','Накопитель':'Storage Drive',
-    'Материнская плата':'Motherboard','Блок питания':'Power Supply','Видеокарта':'Graphics Card','Монитор':'Monitor',
-    'Клавиатура и мышь':'Keyboard and Mouse','Принтер и сканер':'Printer and Scanner','Микрофон':'Microphone','Колонки':'Speakers','Гарнитура':'Headset',
-    'Нет изображения':'No Image','Нет звука':'No Sound','Преимущества':'Advantages','ОС':'OS','Есть.':'Available.',
-    'Защита в реальном времени':'Real-time Protection','Веб-защита':'Web Protection','Карантин':'Quarantine',
-    'Включать многофакторную аутентификацию.':'Enable multi-factor authentication.','Охлаждение':'Cooling','Корпус':'Case','Кабели':'Cables',
-    'Открыть':'Open','Назад':'Back','Далее':'Next','Сохранить':'Save','Отправить':'Submit','Отмена':'Cancel','Закрыть':'Close',
-    'Имя':'Name','Ваше имя':'Your name','Отзыв':'Review','Ваш отзыв':'Your review','Оценка':'Rating','Оставить отзыв':'Leave a review',
-    'Поиск':'Search','Ничего не найдено':'Nothing found','Показать ещё':'Show more','Свернуть':'Collapse','Подробнее':'Learn more'
-  };
-  Object.assign(translations, {
-    'Задание':'Assignment','Задание 1.':'Assignment 1.','Задание 2.':'Assignment 2.','Задание 3.':'Assignment 3.','Задание 4.':'Assignment 4.','Задание 5.':'Assignment 5.','Задание 6.':'Assignment 6.','Задание 7.':'Assignment 7.','Задание 8.':'Assignment 8.','Задание 9.':'Assignment 9.','Задание 10.':'Assignment 10.','Задание 11.':'Assignment 11.','Задание 12.':'Assignment 12.','Задание 13.':'Assignment 13.','Задание 14.':'Assignment 14.','Задание 15.':'Assignment 15.','Задание 16.':'Assignment 16.','Задание 17.':'Assignment 17.',
-    'Требование':'Requirement','Требования':'Requirements','Как выполнять':'How to do it','Зачем':'Why it matters','Последствие':'Consequence','Последствия':'Consequences','Нарушение':'Incorrect Practice','Способ устранения':'How to Fix','Пояснение':'Explanation','Правило':'Rule','Правила':'Rules','Проверка':'Check','Проверить':'Check','Проверять':'Check','Перед началом':'Before Starting','Во время работы':'During Use','После работы':'After Use','Общее правило':'General Rule','Общие требования':'General Requirements','Основные требования':'Key Requirements','Основные функции':'Main Functions','Преимущества':'Advantages','Недостатки':'Disadvantages','Особенности и ограничения':'Features and Limitations','Где применяется':'Typical Uses','Группа':'Category','Назначение':'Purpose','Описание':'Description','Этап':'Stage','Этапы':'Stages','Результат':'Result','Итог':'Summary','Вывод':'Conclusion','Важно':'Important','Важно:':'Important:','Примечание':'Note','Пример':'Example','Примеры':'Examples','Рекомендации':'Recommendations','Рекомендация':'Recommendation','Сравнение':'Comparison','Состав':'Components','Характеристика':'Specification','Характеристики':'Specifications','Порядок действий':'Procedure','Алгоритм действий':'Procedure','Общий порядок установки программ':'General Software Installation Procedure','Совместимость и взаимодействие компонентов':'Component Compatibility and Interaction','Возможные проблемы при сборке и решения':'Possible Assembly Issues and Solutions','ОС и прикладные программы':'Operating Systems and Applications','Пользователь':'User','Программы':'Applications','Официальные источники':'Official Sources','Внутреннее':'Internal','Внешнее':'External','Встроенная графика':'Integrated Graphics','Оперативная память':'RAM','Системный блок':'Computer Case','Материнская плата':'Motherboard','Блок питания':'Power Supply','Видеокарта':'Graphics Card','Накопитель':'Storage Drive','Жёсткий диск':'Hard Drive','Твердотельный накопитель':'Solid-State Drive','Процессор':'Processor','Сокет':'Socket','Охлаждение':'Cooling','Корпус':'Case','Кабели':'Cables','Монитор':'Monitor','Клавиатура':'Keyboard','Мышь':'Mouse','Принтер':'Printer','Сканер':'Scanner','МФУ':'Multifunction Printer','Наушники':'Headphones','Гарнитура':'Headset','Колонки':'Speakers','Микрофон':'Microphone','Веб-камера':'Webcam','Сеть':'Network','Безопасность':'Safety','Информационная безопасность':'Information Security','Резервное копирование':'Backup','Восстановление данных':'Data Recovery','Защита данных':'Data Protection','Лицензионное ПО':'Licensed Software','Нелицензионное ПО':'Unlicensed Software','Операционная система':'Operating System','Операционные системы':'Operating Systems','Программное обеспечение':'Software','Установка':'Installation','Настройка':'Configuration','Диагностика':'Diagnostics','Обслуживание':'Maintenance','Рабочее место':'Workstation','Рабочее место пользователя':'User Workstation','Электробезопасность':'Electrical Safety','Периферийные устройства':'Peripheral Devices','Внешние накопители':'External Storage Devices','Съёмные накопители':'Removable Storage Devices','Облачное хранилище':'Cloud Storage','Многофакторная аутентификация':'Multi-Factor Authentication','Пароль':'Password','Обновление':'Update','Обновления':'Updates','Антивирусная проверка':'Antivirus Scan','Безопасное извлечение':'Safe Removal','Конфиденциальность':'Privacy','Физическая защита':'Physical Protection','Источник':'Source','Причина':'Cause','Решение':'Solution','Проблема':'Problem','Неисправность':'Malfunction','Питание':'Power','Нагрев':'Heat','Бумага':'Paper','Подключение':'Connection','Ремонт':'Repair','Осмотр кабелей':'Cable Inspection','Сухие руки':'Dry Hands','Правильное отключение':'Proper Disconnection','Вентиляция':'Ventilation','Проверка в реальном времени':'Real-Time Protection','Проверка по требованию':'On-Demand Scan','Обновление баз':'Definition Updates','Веб-защита':'Web Protection','Карантин':'Quarantine','Права использования':'Usage Rights','Обновления ПО':'Software Updates','Поддержка':'Support','Ответственность':'Responsibility','Критерий':'Criteria','Критерии':'Criteria','Параметр':'Parameter','Компонент':'Component','Компоненты':'Components','Пример выбора':'Example Configuration','Почему выбран':'Why It Was Chosen','Ориентир, ₸':'Estimated Cost, KZT','Итого ориентировочно':'Estimated Total','Для учёбы':'For Studying','Для работы':'For Work','Для повседневной работы':'For Everyday Use','Заключение:':'Conclusion:','В PC Guide:':'In PC Guide:','Пример в PC Guide:':'Example in PC Guide:','Цель:':'Objective:','Открыть список заданий':'Open Assignment List','Свернуть':'Collapse','Подробнее':'Learn More','Показать ещё':'Show More','Назад':'Back','Далее':'Next','Отправить':'Submit','Сохранить':'Save','Отмена':'Cancel','Закрыть':'Close','Открыть':'Open','Выберите':'Select','Выберите нужное задание':'Select the required assignment','Выберите проект':'Select a project','Польза':'Benefit','Преимущества и недостатки':'Advantages and Disadvantages','Пошаговая инструкция':'Step-by-Step Guide','Памятка':'Quick Guide','Схема':'Diagram','Таблица':'Table','Список':'List','Сравнительная таблица':'Comparison Table','Основные этапы':'Main Steps','Первоначальная настройка':'Initial Setup','Техническое обслуживание':'Technical Maintenance','Условия использования':'Terms of Use','Проверка совместимости':'Compatibility Check','Возможные причины':'Possible Causes','Способы решения':'Solutions','Дополнительная информация':'Additional Information'
-  });
-  const reverse = Object.fromEntries(Object.entries(translations).map(([ru,en])=>[en,ru]));
-  const attrTranslations = {
-    'placeholder': {'Например: монитор, память, Windows, BIOS...':'E.g. monitor, memory, Windows, BIOS...'},
-    'aria-label': {'Поиск по материалам':'Search materials','Очистить поиск':'Clear search','Включить тёмную тему':'Enable dark theme'},
-    'title': {'Очистить поиск':'Clear search'}
-  };
-  function translateNode(node, lang){
-    const value=node.nodeValue, trimmed=value.trim(); if(!trimmed) return;
-    if(node.parentElement && node.parentElement.closest('[data-language],script,style,textarea')) return;
-    let translated=(lang==='en'?translations[trimmed]:reverse[trimmed]);
-    if(!translated && lang==='en' && /^Задание\s+\d+\./.test(trimmed)) translated=trimmed.replace(/^Задание\s+(\d+)\./,'Assignment $1.');
-    if(!translated && lang==='ru' && /^Assignment\s+\d+\./.test(trimmed)) translated=trimmed.replace(/^Assignment\s+(\d+)\./,'Задание $1.');
-    if(translated) node.nodeValue=value.replace(trimmed,translated);
-  }
-  function applyLanguage(lang){
-    const root=document.documentElement; root.lang=lang;
-    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-    let node; while((node=walker.nextNode())) translateNode(node,lang);
-    document.querySelectorAll('input,textarea,button,[aria-label],[title]').forEach(el=>{
-      for(const attr of ['placeholder','aria-label','title']){
-        if(!el.hasAttribute(attr)) continue;
-        const val=el.getAttribute(attr); const map=attrTranslations[attr]||{};
-        const next=lang==='en'?map[val]:Object.fromEntries(Object.entries(map).map(([a,b])=>[b,a]))[val];
-        if(next) el.setAttribute(attr,next);
-      }
-    });
-    document.querySelectorAll('[data-language]').forEach(btn=>{
-      const active=btn.dataset.language===lang; btn.classList.toggle('is-active',active); btn.setAttribute('aria-pressed',String(active));
-    });
-    document.title=lang==='en'?'PC Guide — Dauren Altair’s Student Portfolio':'PC Guide — учебное портфолио Даурена Альтаира';
-    try{localStorage.setItem('pc-guide-language',lang)}catch(e){}
-  }
-  document.querySelectorAll('[data-language]').forEach(btn=>btn.addEventListener('click',()=>applyLanguage(btn.dataset.language)));
-  let saved='ru'; try{saved=localStorage.getItem('pc-guide-language')||'ru'}catch(e){}
-  applyLanguage(saved==='en'?'en':'ru');
-  // Keep newly rendered labels in the selected language (for search/reviews/interactive elements).
-  const observer=new MutationObserver(records=>{
-    const lang=document.documentElement.lang||'ru';
-    records.forEach(record=>record.addedNodes.forEach(added=>{
-      if(added.nodeType===Node.TEXT_NODE) translateNode(added,lang);
-      else if(added.nodeType===Node.ELEMENT_NODE){
-        const walker=document.createTreeWalker(added,NodeFilter.SHOW_TEXT); let textNode;
-        while((textNode=walker.nextNode())) translateNode(textNode,lang);
-        if(added.matches && added.matches('input,textarea,button,[aria-label],[title]')) translateAttributes(added,lang);
-        added.querySelectorAll && added.querySelectorAll('input,textarea,button,[aria-label],[title]').forEach(el=>translateAttributes(el,lang));
-      }
-    }));
-    document.querySelectorAll('[data-language]').forEach(btn=>{const active=btn.dataset.language===lang;btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active))});
-  });
-  function translateAttributes(el,lang){
-    for(const attr of ['placeholder','aria-label','title']){
-      if(!el.hasAttribute(attr)) continue;
-      const val=el.getAttribute(attr), map=attrTranslations[attr]||{};
-      const next=lang==='en'?map[val]:Object.fromEntries(Object.entries(map).map(([a,b])=>[b,a]))[val];
-      if(next) el.setAttribute(attr,next);
-    }
-  }
-  observer.observe(document.body,{childList:true,subtree:true});
-})();
 </script>
 <style id="pc-guide-desktop-layout">
 /* Desktop layout: wider canvas, balanced content columns and persistent top navigation. */
