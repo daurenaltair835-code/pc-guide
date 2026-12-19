@@ -3463,5 +3463,59 @@ body.portfolio-subpage #assignments.assignment-parent-active > .portfolio-nested
 @media(max-width:700px){.assignment-categories{grid-template-columns:1fr;gap:10px}.assignment-category{padding:17px}.assignment-category strong{font-size:16px}}
 </style>
 
+
+<style id="pc-guide-mobile-menu-expanded-final">
+/* Полноразмерное мобильное меню: отдельная большая панель со всеми разделами. */
+@media (max-width:700px){
+  header#top{position:sticky!important;z-index:1500!important;overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}
+  header#top .top{position:relative!important;z-index:1510!important}
+  header#top .menu-trigger{position:relative!important;z-index:1512!important;flex:0 0 200px!important;width:200px!important;min-width:200px!important;height:56px!important}
+  header#top .menu-backdrop{
+    position:fixed!important;inset:0!important;z-index:1490!important;
+    display:block!important;background:rgba(15,16,17,.58)!important;
+    -webkit-backdrop-filter:blur(2px)!important;backdrop-filter:blur(2px)!important;
+  }
+  header#top .menu-backdrop:not(.is-open){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  header#top .menu-backdrop.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+  header#top nav#mainMenu{
+    position:fixed!important;z-index:1505!important;
+    top:clamp(150px,24vh,225px)!important;left:14px!important;right:14px!important;bottom:14px!important;
+    width:auto!important;min-width:0!important;height:auto!important;max-height:none!important;
+    box-sizing:border-box!important;margin:0!important;padding:22px 16px 20px!important;
+    display:none!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    border:1px solid rgba(192,165,128,.48)!important;border-radius:28px!important;
+    background:linear-gradient(155deg,#292a27 0%,#20211f 100%)!important;
+    box-shadow:0 20px 60px rgba(0,0,0,.42)!important;
+    transform:none!important;clip-path:none!important;opacity:1!important;visibility:visible!important;
+    pointer-events:none!important;transition:none!important;
+  }
+  header#top nav#mainMenu.is-open{display:flex!important;pointer-events:auto!important}
+  header#top nav#mainMenu .menu-drawer-heading{
+    display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;
+    gap:14px!important;padding:8px 5px 18px!important;margin:0 0 5px!important;
+    border-bottom:1px solid rgba(255,255,255,.14)!important;
+  }
+  header#top nav#mainMenu .menu-drawer-heading>div{display:flex!important;flex-direction:column!important;gap:7px!important}
+  header#top nav#mainMenu .menu-kicker{display:block!important;color:#b99b70!important;font-size:11px!important;letter-spacing:.22em!important;font-weight:850!important}
+  header#top nav#mainMenu .menu-drawer-heading strong{display:block!important;color:#f8f3eb!important;font-size:25px!important;line-height:1.1!important}
+  header#top nav#mainMenu .menu-drawer-heading small{display:block!important;color:#c8c2b8!important;font-size:13px!important;line-height:1.35!important}
+  header#top nav#mainMenu .menu-heading-mark{display:none!important}
+  header#top nav#mainMenu a{
+    display:flex!important;position:relative!important;z-index:1!important;flex:0 0 auto!important;
+    width:100%!important;min-height:55px!important;box-sizing:border-box!important;
+    align-items:center!important;justify-content:center!important;margin:0!important;padding:14px 14px!important;
+    border:0!important;border-radius:999px!important;background:#f2f2f3!important;color:#30343a!important;
+    font-family:Arial,sans-serif!important;font-size:16px!important;font-weight:750!important;line-height:1.25!important;
+    text-align:center!important;text-transform:none!important;letter-spacing:0!important;
+    box-shadow:none!important;transform:none!important;text-decoration:none!important;
+  }
+  header#top nav#mainMenu a::before{display:none!important;content:none!important}
+  header#top nav#mainMenu a.is-active{background:#252a33!important;color:#fff!important;outline:1px solid rgba(255,255,255,.16)!important}
+  header#top nav#mainMenu a:hover{transform:none!important}
+  body.menu-is-open{overflow:hidden!important}
+}
+</style>
+
 </body>
 </html>
