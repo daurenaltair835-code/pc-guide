@@ -3639,20 +3639,23 @@ body.portfolio-subpage #assignments.assignment-parent-active > .portfolio-nested
     gap:9px!important;
     box-sizing:border-box!important;
   }
+  header#top .menu-trigger{position:relative!important}
   header#top .menu-trigger span{
-    position:relative!important;
-    top:auto!important;
-    left:auto!important;
+    position:absolute!important;
+    left:16px!important;
     display:block!important;
-    flex:0 0 20px!important;
     width:20px!important;
     height:2.5px!important;
     margin:0!important;
     transform:none!important;
   }
+  header#top .menu-trigger span:first-child{top:calc(50% - 7px)!important}
+  header#top .menu-trigger span:nth-child(2){top:calc(50% - 1px)!important}
+  header#top .menu-trigger span:nth-child(3){top:calc(50% + 5px)!important}
   header#top .menu-trigger-label{
     display:block!important;
     position:static!important;
+    margin-left:24px!important;
     font-size:12px!important;
     letter-spacing:.08em!important;
     line-height:1!important;
